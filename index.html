@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soft Skills — 50-Question Exam Drill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Literata:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fbf6e3;
+    --paper-line: rgba(79,143,191,0.16);
+    --margin-red:#c1443b;
+    --margin-red-soft: rgba(193,68,59,0.35);
+    --ink:#1e3350;
+    --ink-soft:#4a5f7a;
+    --ink-faint:#7c8ba0;
+    --green:#3e8a5e;
+    --green-soft: rgba(62,138,94,0.14);
+    --red-soft: rgba(193,68,59,0.12);
+    --card-shadow: 0 18px 40px rgba(30,51,80,0.14);
+    --radius: 3px;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background-color: var(--paper);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 37px,
+      var(--paper-line) 38px
+    );
+    color: var(--ink);
+    font-family: "Literata", Georgia, serif;
+    font-size: 16px;
+    line-height: 1.55;
+    padding-bottom: 110px;
+  }
+
+  a{ color: inherit; }
+
+  .wrap{
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 22px;
+  }
+
+  /* ---------- Header ---------- */
+
+  header.top{
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: linear-gradient(var(--paper) 88%, transparent);
+    padding-top: 28px;
+  }
+
+  .eyebrow{
+    font-family:"IBM Plex Mono", monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--margin-red);
+    font-weight: 600;
+    margin: 0 0 6px;
+  }
+
+  h1{
+    font-family: "Fraunces", serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-size: clamp(28px, 5vw, 40px);
+    margin: 0 0 6px;
+    line-height: 1.08;
+  }
+
+  .subhead{
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    max-width: 56ch;
+    margin: 0 0 18px;
+  }
+
+  .subhead em{
+    font-style: normal;
+    color: var(--margin-red);
+    font-weight: 600;
+  }
+
+  /* ---------- Chapter tab rail ---------- */
+
+  .tabs{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding: 4px 2px 14px;
+    scrollbar-width: thin;
+    border-bottom: 1.5px solid rgba(30,51,80,0.14);
+  }
+  .tabs::-webkit-scrollbar{ height:6px; }
+  .tabs::-webkit-scrollbar-thumb{ background: rgba(30,51,80,0.2); border-radius:4px; }
+
+  .tab-btn{
+    flex: 0 0 auto;
+    font-family:"IBM Plex Mono", monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--tab) 16%, var(--paper));
+    border: none;
+    border-bottom: 3px solid var(--tab);
+    padding: 7px 12px 6px;
+    border-radius: 3px 3px 0 0;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform .12s ease, background .12s ease;
+  }
+  .tab-btn:hover{ transform: translateY(-2px); }
+  .tab-btn:focus-visible{ outline: 2px solid var(--ink); outline-offset:2px; }
+
+  /* ---------- Sheet / margin rule ---------- */
+
+  .sheet{
+    position: relative;
+    padding-left: 44px;
+    margin-top: 8px;
+  }
+  .sheet::before{
+    content:"";
+    position:absolute;
+    left: 22px;
+    top: 6px;
+    bottom: 0;
+    width: 2px;
+    background: var(--margin-red-soft);
+  }
+
+  /* ---------- Result stamp ---------- */
+
+  #result{
+    display:none;
+    margin: 22px 0 30px;
+    padding: 18px 18px 20px;
+    position: relative;
+  }
+  #result.show{ display:block; }
+
+  .stamp-row{
+    display:flex;
+    align-items:center;
+    gap:22px;
+    flex-wrap: wrap;
+  }
+
+  .stamp{
+    position: relative;
+    width: 108px;
+    height: 108px;
+    flex: 0 0 auto;
+    transform: rotate(-7deg);
+  }
+  .stamp svg{ position:absolute; inset:0; width:100%; height:100%; }
+  .stamp circle{
+    fill:none;
+    stroke: var(--margin-red);
+    stroke-width: 3.2;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.9s ease 0.15s;
+  }
+  #result.show .stamp circle{ stroke-dashoffset: 0; }
+  .stamp-pct{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Caveat", cursive;
+    font-weight:700;
+    font-size: 30px;
+    color: var(--margin-red);
+    opacity:0;
+    transition: opacity .4s ease 0.7s;
+  }
+  #result.show .stamp-pct{ opacity:1; }
+
+  .stamp-msg h3{
+    font-family:"Fraunces", serif;
+    font-size: 22px;
+    margin: 0 0 4px;
+  }
+  .stamp-msg p{
+    margin:0;
+    color: var(--ink-soft);
+    font-size: 14.5px;
+  }
+
+  .chip-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top: 16px;
+  }
+  .chip{
+    font-family:"IBM Plex Mono", monospace;
+    font-size: 11.5px;
+    font-weight:600;
+    padding: 6px 10px;
+    border-radius: 20px;
+    border: 1.5px solid var(--tab);
+    color: var(--ink);
+    background: color-mix(in srgb, var(--tab) 14%, var(--paper));
+  }
+
+  /* ---------- Chapter sections ---------- */
+
+  .chapter{
+    margin-top: 34px;
+    scroll-margin-top: 150px;
+  }
+
+  .chapter-head{
+    display:flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+  .chapter-tag{
+    font-family:"Caveat", cursive;
+    font-weight:700;
+    font-size: 26px;
+    color: #fff;
+    background: var(--tab);
+    padding: 0 10px 2px;
+    border-radius: 3px;
+    line-height: 1.35;
+    transform: rotate(-2deg);
+    flex: 0 0 auto;
+  }
+  .chapter-head h2{
+    font-family:"Fraunces", serif;
+    font-weight: 600;
+    font-size: 21px;
+    margin: 0;
+  }
+  .chapter-sub{
+    font-family:"IBM Plex Mono", monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin: 2px 0 18px;
+  }
+
+  /* ---------- Question blocks ---------- */
+
+  .qblock{
+    margin-bottom: 26px;
+    padding-bottom: 22px;
+    border-bottom: 1px dashed rgba(30,51,80,0.16);
+  }
+
+  .qnum{
+    font-family:"IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight:600;
+    color: var(--margin-red);
+    letter-spacing: 0.03em;
+  }
+
+  .qtext{
+    font-size: 16px;
+    font-weight: 500;
+    margin: 3px 0 12px;
+    color: var(--ink);
+  }
+
+  .opt{
+    display:flex;
+    align-items:flex-start;
+    gap: 10px;
+    padding: 7px 8px;
+    border-radius: var(--radius);
+    cursor:pointer;
+    border-left: 3px solid transparent;
+    transition: background .12s ease;
+  }
+  .opt:hover{ background: rgba(30,51,80,0.045); }
+
+  .opt input{
+    appearance:none;
+    width: 17px; height: 17px;
+    border-radius: 50%;
+    border: 1.6px solid var(--ink-soft);
+    margin-top: 2px;
+    flex: 0 0 auto;
+    display:grid;
+    place-content:center;
+    cursor:pointer;
+  }
+  .opt input::before{
+    content:"";
+    width: 9px; height:9px;
+    border-radius:50%;
+    background: var(--ink);
+    transform: scale(0);
+    transition: transform .1s ease;
+  }
+  .opt input:checked::before{ transform: scale(1); }
+  .opt input:focus-visible{ outline: 2px solid var(--ink); outline-offset:2px; }
+
+  .opt span.label{ font-size: 14.5px; color: var(--ink); }
+
+  .opt.is-correct{ border-left-color: var(--green); background: var(--green-soft); }
+  .opt.is-wrong{ border-left-color: var(--margin-red); background: var(--red-soft); }
+  .opt.is-wrong span.label{ text-decoration: line-through; text-decoration-color: var(--margin-red-soft); }
+
+  .qblock.locked .opt{ cursor:default; }
+  .qblock.locked .opt:hover{ background:none; }
+
+  .mark{
+    display:inline-block;
+    font-family:"Caveat", cursive;
+    font-weight:700;
+    font-size: 22px;
+    margin-left: 6px;
+    opacity:0;
+    transform: scale(.4) rotate(-8deg);
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  .qblock.graded .mark{ opacity:1; transform: scale(1) rotate(-6deg); }
+  .mark.ok{ color: var(--green); }
+  .mark.no{ color: var(--margin-red); }
+
+  .note{
+    display:none;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    background: rgba(30,51,80,0.05);
+    border-left: 3px solid var(--ink-faint);
+    padding: 8px 10px;
+    border-radius: 0 3px 3px 0;
+  }
+  .qblock.graded .note{ display:block; }
+
+  /* ---------- Footer bar ---------- */
+
+  footer.bar{
+    position: fixed;
+    left:0; right:0; bottom:0;
+    z-index: 40;
+    background: var(--paper);
+    border-top: 2px solid var(--margin-red);
+    box-shadow: 0 -10px 24px rgba(30,51,80,0.12);
+    padding: 12px 22px;
+  }
+  .bar-inner{
+    max-width: 800px;
+    margin: 0 auto;
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .progress-text{
+    font-family:"IBM Plex Mono", monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .progress-text b{ color: var(--ink); }
+
+  .btn{
+    font-family:"Fraunces", serif;
+    font-weight: 600;
+    font-size: 15px;
+    border: none;
+    border-radius: 4px;
+    padding: 11px 20px;
+    cursor:pointer;
+    transition: transform .1s ease, filter .12s ease;
+  }
+  .btn:hover{ filter: brightness(1.06); }
+  .btn:active{ transform: translateY(1px); }
+  .btn-grade{ background: var(--ink); color: var(--paper); }
+  .btn-reset{ background: transparent; color: var(--margin-red); border: 1.5px solid var(--margin-red); display:none; }
+  .btn-reset.show{ display:inline-block; }
+  .btn:focus-visible{ outline: 2px solid var(--margin-red); outline-offset:2px; }
+
+  @media (max-width: 560px){
+    .sheet{ padding-left: 30px; }
+    .sheet::before{ left: 12px; }
+    .stamp{ width:88px; height:88px; }
+    .stamp-pct{ font-size:24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">Doctor-Style Exam Focus · Self-Grading Drill</p>
+    <h1>Soft Skills — 50-Question Exam Drill</h1>
+    <p class="subhead">Covers all seven chapters of the study guide — definitions, orders, complete lists, distinctions, and True/False traps. <em>Answer everything, then grade the paper.</em></p>
+    <nav class="tabs" id="tabs"></nav>
+  </header>
+
+  <div class="sheet">
+    <section id="result">
+      <div class="stamp-row">
+        <div class="stamp">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="42" pathLength="1"></circle>
+          </svg>
+          <div class="stamp-pct" id="stampPct">0%</div>
+        </div>
+        <div class="stamp-msg">
+          <h3 id="resultTitle">Graded</h3>
+          <p id="resultText"></p>
+        </div>
+      </div>
+      <div class="chip-row" id="chipRow"></div>
+    </section>
+
+    <div id="chapters"></div>
+  </div>
+</div>
+
+<footer class="bar">
+  <div class="bar-inner">
+    <span class="progress-text"><b id="answeredCount">0</b> / 50 answered</span>
+    <div>
+      <button class="btn btn-reset" id="resetBtn" type="button">Reset quiz</button>
+      <button class="btn btn-grade" id="gradeBtn" type="button">Grade my exam</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+const chapters = [
+  {id:1, title:"Career Planning", color:"#e2a73b"},
+  {id:2, title:"Effective Business Communication", color:"#4f8fbf"},
+  {id:3, title:"Emotional Intelligence (EQ)", color:"#c15fa0"},
+  {id:4, title:"Planning & Time Management", color:"#4c9a6b"},
+  {id:5, title:"Personal Branding", color:"#a6763d"},
+  {id:6, title:"CV Writing", color:"#6c63a6"},
+  {id:7, title:"Presentation Skills", color:"#3fa6a0"}
+];
+
+const questions = [
+  // ---------------- Chapter 1 — Career Planning ----------------
+  {id:1, ch:1, q:"According to the guide, a Career is best described as:",
+   opts:["A single job you hold for life","A long-term professional journey with opportunities for progress","A fixed salary agreement with one employer","A short-term project undertaken for money"],
+   correct:1, note:"A career is a long-term journey, not one fixed job — it includes growth, opportunities, and progress over time."},
+  {id:2, ch:1, q:"In the Career Diamond, what sits at the TOP of the diagram?",
+   opts:["World of Work","The Self","Market Demands","The Career Action Plan"],
+   correct:1, note:"The Self sits on top — the person in charge of managing their own career issues."},
+  {id:3, ch:1, q:"What sits at the BOTTOM of the Career Diamond?",
+   opts:["Values","Resilience","World of Work","Self-Awareness"],
+   correct:2, note:"The bottom of the diagram represents the World of Work — external factors influencing career choices."},
+  {id:4, ch:1, q:"True or False: 'Job Stability' and 'Competition' are examples of career SKILLS, not values.",
+   opts:["True","False"], tf:true,
+   correct:1, note:"Trap question — the handout lists Job Stability and Competition as career VALUES, not skills."},
+  {id:5, ch:1, q:"Which of these is NOT one of the three paths described under 'World of Work'?",
+   opts:["Freelancing career","Entrepreneurship","Full-time job","Internship program"],
+   correct:3, note:"The manual names exactly three paths: Freelancing, Entrepreneurship, and Full-time job."},
+  {id:6, ch:1, q:"Freedom & flexible hours, self-management, global brand exposure, and earnings control are all listed as freelancing benefits. In the supplied exam question that lists all of these as options, the correct answer is:",
+   opts:["Only freedom & flexible hours","Only self-management","All of the above","None of the above"],
+   correct:2, note:"When every listed option is a real, documented benefit, 'All of the above' is the correct answer."},
+  {id:7, ch:1, q:"What is the FIRST part of the six-part Career Action Plan?",
+   opts:["Actions","Resources","Career interests","Expected challenges"],
+   correct:2, note:"Order: Career interests → Goals → Actions → Resources → Expected challenges → Solutions."},
+  {id:8, ch:1, q:"The phrase 'the ability to bounce back from challenges and maintain well-being despite the uncertainties of self-employment' defines:",
+   opts:["Motivation","Resilience","Empathy","Self-Regulation"],
+   correct:1, note:"Resilience — keyword: 'bounce back from challenges'. Especially important for freelancers facing setbacks."},
+
+  // ---------------- Chapter 2 — Communication ----------------
+  {id:9, ch:2, q:"According to the guide, Communication is defined as:",
+   opts:["Speaking loudly and confidently in meetings","The ability to clearly, professionally, and effectively interact across written, verbal, and visual channels","Writing long, detailed emails to clients","Avoiding conflict with clients at all costs"],
+   correct:1, note:"Communication must be clear, professional, and effective across ALL channels — written, verbal, and visual."},
+  {id:10, ch:2, q:"In the Communication Process, what is the FIRST step?",
+   opts:["Encoding","Sender","Message","Feedback"],
+   correct:1, note:"The Sender initiates the conversation — the person who has the idea to convey."},
+  {id:11, ch:2, q:"What is the FINAL step in the Communication Process?",
+   opts:["Decoding","Communication Channel","Feedback","Receiver"],
+   correct:2, note:"Feedback confirms whether the receiver received and interpreted the message correctly."},
+  {id:12, ch:2, q:"In the Communication Process model, 'Noise' represents:",
+   opts:["The tone of the sender's voice","Barriers that interfere with communication","A type of communication channel","Positive feedback from the receiver"],
+   correct:1, note:"Noise is the term the manual uses for barriers that disrupt the message getting through."},
+  {id:13, ch:2, q:"Which of these is NOT one of the 7 C's of Effective Communication?",
+   opts:["Concrete","Courteous","Creative","Coherent"],
+   correct:2, note:"The real 7 are: Clear, Concise, Concrete, Correct, Coherent, Complete, Courteous. 'Creative' is a distractor."},
+  {id:14, ch:2, q:"'Prompt or encourage the answer wanted' is the exact definition of which type of question?",
+   opts:["Open questions","Leading questions","Closed questions","Rhetorical questions"],
+   correct:2, note:"This is the supplied exam definition — Closed questions."},
+  {id:15, ch:2, q:"Which is the HIGHEST of the 5 Levels of Listening?",
+   opts:["Attentive Listening","Selective Listening","Empathetic Listening","Pretend Listening"],
+   correct:2, note:"Empathetic Listening — understanding the speaker's intent, meaning, and perspective — is the top level."},
+  {id:16, ch:2, q:"True or False: 'Your body language has no effect on your communication style.'",
+   opts:["True","False"], tf:true,
+   correct:1, note:"False — body language carries a large part of how a message lands; closed arms, for example, send a negative signal."},
+
+  // ---------------- Chapter 3 — EQ ----------------
+  {id:17, ch:3, q:"Emotional Intelligence (EQ) is best defined as:",
+   opts:["The ability to always stay calm under pressure","The ability to recognize your emotions, understand what they're telling you, and realize how they affect others","The ability to avoid feeling emotions at work","A fixed personality trait you're born with"],
+   correct:1, note:"EQ includes self-awareness, understanding emotional signals, and awareness of your effect on others — plus perceiving others."},
+  {id:18, ch:3, q:"Which of the following is NOT one of the 5 components of EQ?",
+   opts:["Self-Regulation","Empathy","Social Skills","Time Management"],
+   correct:3, note:"The 5 components are: Self-Awareness, Self-Regulation, Self-Motivation, Empathy, Social Skills."},
+  {id:19, ch:3, q:"'Think before acting' is a simple summary of:",
+   opts:["Self-Motivation","Self-Regulation","Empathy","Resilience"],
+   correct:1, note:"Self-Regulation is controlling behaviour, emotions, and thoughts in pursuit of long-term goals."},
+  {id:20, ch:3, q:"'A spark that ignites a new idea or goal, but doesn't necessarily last' describes:",
+   opts:["Motivation","Inspiration","Empathy","Self-Awareness"],
+   correct:1, note:"Trap: Inspiration sparks a new idea; Motivation is the 'why' that keeps you moving toward it."},
+  {id:21, ch:3, q:"Understanding a situation from the OTHER person's frame of reference, not just your own, defines:",
+   opts:["Self-Regulation","Empathy","Social Skills","Motivation"],
+   correct:1, note:"Empathy means seeing and feeling the situation from the other person's perspective."},
+  {id:22, ch:3, q:"'The tools we use to navigate and succeed in our interactions with others' is the exact definition of:",
+   opts:["Social Skills","Empathy","Self-Awareness","Communication Channels"],
+   correct:0, note:"Social Skills — includes communication, teamwork, persuasion, and conflict management."},
+  {id:23, ch:3, q:"A client who says 'It's easy, I can do it myself' or 'I did this in the past' is best described as the:",
+   opts:["All Price client","Indecisive client","I Know It All client","Result-Based client"],
+   correct:2, note:"This is the supplied example for the 'I Know It All' client — handle with education and calm positioning of your expertise."},
+
+  // ---------------- Chapter 4 — Time Management ----------------
+  {id:24, ch:4, q:"Time Management is defined as:",
+   opts:["Working the longest hours possible","The process of organizing and planning how to divide your time between activities","Avoiding all deadlines","Completing tasks in the order they arrive"],
+   correct:1, note:"Good time management means working smarter, not harder — deliberately dividing your time."},
+  {id:25, ch:4, q:"In the Pomodoro Technique, what is the correct sequence of numbers?",
+   opts:["20 minutes work, 10-minute break","25 minutes work, 5-minute break, long break after 4 rounds","30 minutes work, 15-minute break, long break after 2 rounds","15 minutes work, 5-minute break, no long break"],
+   correct:1, note:"25 work → 5 break → repeat → after 4 Pomodoros, take a 15–30 minute long break."},
+  {id:26, ch:4, q:"The 1-3-5 Technique organizes your day as:",
+   opts:["1 small task + 3 big tasks + 5 medium tasks","1 big task + 3 medium tasks + 5 small tasks","1 urgent task + 3 delegated tasks + 5 eliminated tasks","1 meeting + 3 emails + 5 breaks"],
+   correct:1, note:"One big priority, three medium tasks, and five small tasks — sized, not random."},
+  {id:27, ch:4, q:"RAC, the time-tracking model, stands for:",
+   opts:["Review, Adjust, Continue","Record, Analyze, Change","Recall, Assess, Complete","Rank, Act, Confirm"],
+   correct:1, note:"Record how you use time, Analyze where it's wasted, then Change the habit or process."},
+  {id:28, ch:4, q:"True or False: In the Eisenhower Matrix, the best action for tasks that are Important but NOT Urgent is to eliminate them.",
+   opts:["True","False"], tf:true,
+   correct:1, note:"False — Important + Not Urgent tasks should be SCHEDULED, not eliminated. Elimination is for Not Important + Not Urgent."},
+  {id:29, ch:4, q:"'Eat the Frog', as a way to overcome procrastination, means:",
+   opts:["Take frequent breaks throughout the day","Tackle the most difficult task first","Delegate the hardest task to someone else","Skip difficult tasks until you feel motivated"],
+   correct:1, note:"Doing the hardest task first removes the thing you're most likely to keep avoiding."},
+  {id:30, ch:4, q:"Which of these is listed as a common TIME WASTER (not a time saver)?",
+   opts:["Using a short daily to-do list","Setting deadlines and alarms","Frequently browsing social media","Scheduling calls with end times"],
+   correct:2, note:"The other three options are Time Savers — watch for this trap between the two paired lists."},
+  {id:31, ch:4, q:"According to the guide, common causes of stress in freelancing include all of the following EXCEPT:",
+   opts:["Irregular income","Isolation and lack of support","Overcommitment or underbooking","Having exactly one client at a time"],
+   correct:3, note:"The guide lists irregular income, isolation, client demands, unclear boundaries, imposter syndrome, and overcommitment OR underbooking — not a fixed number of clients."},
+
+  // ---------------- Chapter 5 — Personal Branding ----------------
+  {id:32, ch:5, q:"Personal Branding is described in the guide as:",
+   opts:["The logo and colors you choose for your business cards","What people will say about you when you are not in the room","Your job title on LinkedIn","A paid advertising strategy"],
+   correct:1, note:"Personal branding is about reputation and perception — turning up the volume on your real strengths."},
+  {id:33, ch:5, q:"Of the Four Pillars of a Powerful Personal Brand, which one does the manual call the MOST important?",
+   opts:["Authenticity","Consistency","Expertise","Visibility"],
+   correct:1, note:"Consistency — maintaining the same image and message across interactions and platforms — is flagged as most important."},
+  {id:34, ch:5, q:"In the PB5D framework, which dimension comes FIRST?",
+   opts:["Designing Your Brand","Defining Your Goals","Determine Your Platforms","Discover Your Community"],
+   correct:1, note:"Order: Define Your Goals → Design Your Brand → Determine Your Platforms → Develop Your Content → Discover Your Community."},
+  {id:35, ch:5, q:"In the AIDA formula, the 'D' stands for:",
+   opts:["Discussion","Desire","Delivery","Decision"],
+   correct:1, note:"AIDA = Attention, Interest, Desire, Action."},
+  {id:36, ch:5, q:"Which is listed as a rule for effective networking?",
+   opts:["Keep interactions as generic as possible","Personalize the interaction","Focus only on technical answers, skip small talk entirely","Avoid following up after the first meeting"],
+   correct:1, note:"Effective networking rules include personalizing interactions, listening closely, and using consistent brand vocabulary."},
+  {id:37, ch:5, q:"True or False: 'Sending a follow-up email is essential after meetings.'",
+   opts:["True","False"], tf:true,
+   correct:0, note:"True — this matches the supplied exam item directly; following up is part of the After-Sales Actions."},
+
+  // ---------------- Chapter 6 — CV Writing ----------------
+  {id:38, ch:6, q:"A CV, for a freelancer, is best described as:",
+   opts:["A legal contract with a client","A professional sales tool that markets your expertise and builds credibility","An optional document only needed for full-time jobs","A list of every job you've ever had, regardless of relevance"],
+   correct:1, note:"The CV is a marketing tool — it showcases skills, experience, and accomplishments to attract clients."},
+  {id:39, ch:6, q:"ATS stands for:",
+   opts:["Automated Talent Screening","Applicant Tracking System","Application Transfer Service","Advanced Testing Standard"],
+   correct:1, note:"ATS software scans and sorts applications using criteria like keywords, skills, and experience."},
+  {id:40, ch:6, q:"Which CV section is listed FIRST in the recommended structure?",
+   opts:["Summary","Contact Information","Work Experience","Education"],
+   correct:1, note:"Contact Information — name, title, professional email, city, phone, relevant profiles — comes first."},
+  {id:41, ch:6, q:"Which of these should you AVOID including on a CV, according to the guide?",
+   opts:["Relevant certifications","Your exact home address and date of birth","A professional summary","Your most recent work experience"],
+   correct:1, note:"The guide lists exact address, date of birth, irrelevant profiles, images/charts, and unsupported 'fluff' as things to leave out."},
+  {id:42, ch:6, q:"Which is listed as a general CV mistake?",
+   opts:["Using action verbs instead of 'I'","Keeping the CV to a reasonable length","Using 'I' instead of action verbs","Sending a PDF with readable text"],
+   correct:2, note:"The guide warns against starting bullets with 'I' rather than strong action verbs."},
+  {id:43, ch:6, q:"Which is one of the '5 Steps' for making a CV ATS-friendly?",
+   opts:["Use a creative, non-linear layout","Add pie charts to visualize your skills","Tailor the CV with job-related keywords and action verbs","Use as many fonts as possible for visual interest"],
+   correct:2, note:"ATS steps: right format, right file type, simple readable layout, correctly labeled sections, and tailored keywords."},
+  {id:44, ch:6, q:"A Competency-Based Interview is one where:",
+   opts:["Questions are randomly selected with no structure","Each question focuses on a specific skill, with answers assessed against predetermined criteria","Only personality is evaluated, not skills","The interviewer only asks about salary expectations"],
+   correct:1, note:"This matches the guide's exam keyword definition of a competency-based interview exactly."},
+
+  // ---------------- Chapter 7 — Presentation Skills ----------------
+  {id:45, ch:7, q:"The correct order to MEMORIZE for Presentation Structure is:",
+   opts:["Body → Opening → Closing","Opening → Body → Closing","Closing → Opening → Body","Opening → Closing → Body"],
+   correct:1, note:"This exact order is flagged in the guide as a must-memorize item."},
+  {id:46, ch:7, q:"Which presentation style is described as best for conferences, networking, and sales presentations?",
+   opts:["Visual Style","Coach Style","Storytelling Style","Technical Style"],
+   correct:2, note:"Storytelling uses anecdotes and examples to bring points to life — ideal for conferences, networking, and sales."},
+  {id:47, ch:7, q:"The main purpose of Visual Aids is to:",
+   opts:["Fill the slide with as much text as possible","Clarify difficult data and highlight main ideas","Replace the presenter entirely","Make the presentation longer"],
+   correct:1, note:"Visual aids should help the idea land, not overwhelm the audience with text."},
+  {id:48, ch:7, q:"Which of these is NOT listed as a reason people fear presentations?",
+   opts:["Fear of forgetting","Fear of being boring","Fear of technology failing","Fear of looking nervous"],
+   correct:2, note:"The listed fears are: embarrassing mistakes, risking reputation, forgetting, being boring, and looking nervous."},
+  {id:49, ch:7, q:"One recommended way to cope with stage fright is to:",
+   opts:["Avoid practicing so you stay spontaneous","Ask 'What's the worst thing that could happen?' and use relaxation techniques","Focus only on your own nervousness","Memorize the script and never rehearse aloud"],
+   correct:1, note:"The guide recommends reframing the worst case, believing in your message, and practicing repeatedly."},
+  {id:50, ch:7, q:"Before presenting, the four areas to reflect on are:",
+   opts:["Budget, Timeline, Team, Location","Purpose, Audience, Structure, Style","Slides, Handouts, Videos, Whiteboard","Attention, Interest, Desire, Action"],
+   correct:1, note:"Ask: What's my main message? Who's the audience? Is the content organized? Which style fits?"}
+];
+
+const chapterMap = Object.fromEntries(chapters.map(c => [c.id, c]));
+const answers = {};
+
+function buildTabs(){
+  const tabs = document.getElementById('tabs');
+  chapters.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn';
+    btn.type = 'button';
+    btn.style.setProperty('--tab', c.color);
+    btn.textContent = c.id + ' · ' + c.title.split(' ')[0];
+    btn.addEventListener('click', () => {
+      document.getElementById('ch' + c.id).scrollIntoView({behavior:'smooth', block:'start'});
+    });
+    tabs.appendChild(btn);
+  });
+}
+
+function buildQuestions(){
+  const root = document.getElementById('chapters');
+  chapters.forEach(c => {
+    const section = document.createElement('section');
+    section.className = 'chapter';
+    section.id = 'ch' + c.id;
+    section.style.setProperty('--tab', c.color);
+
+    const head = document.createElement('div');
+    head.className = 'chapter-head';
+    head.innerHTML = `<span class="chapter-tag" style="background:${c.color}">CH.${c.id}</span><h2>${c.title}</h2>`;
+    section.appendChild(head);
+
+    const chQuestions = questions.filter(q => q.ch === c.id);
+    const sub = document.createElement('p');
+    sub.className = 'chapter-sub';
+    sub.textContent = chQuestions.length + ' questions';
+    section.appendChild(sub);
+
+    chQuestions.forEach(q => {
+      const block = document.createElement('div');
+      block.className = 'qblock';
+      block.dataset.id = q.id;
+      block.dataset.correct = q.correct;
+      block.dataset.ch = q.ch;
+
+      const num = document.createElement('div');
+      num.className = 'qnum';
+      num.textContent = 'Q' + String(q.id).padStart(2,'0') + (q.tf ? ' · TRUE / FALSE' : '');
+      block.appendChild(num);
+
+      const text = document.createElement('div');
+      text.className = 'qtext';
+      text.innerHTML = q.q + '<span class="mark ok">✓</span><span class="mark no">✗</span>';
+      block.appendChild(text);
+
+      q.opts.forEach((optText, idx) => {
+        const label = document.createElement('label');
+        label.className = 'opt';
+        label.dataset.idx = idx;
+        label.innerHTML = `<input type="radio" name="q_${q.id}" value="${idx}"><span class="label">${optText}</span>`;
+        block.appendChild(label);
+      });
+
+      const note = document.createElement('div');
+      note.className = 'note';
+      note.textContent = q.note;
+      block.appendChild(note);
+
+      section.appendChild(block);
+    });
+
+    root.appendChild(section);
+  });
+}
+
+function updateProgress(){
+  const answeredEl = document.getElementById('answeredCount');
+  answeredEl.textContent = Object.keys(answers).length;
+}
+
+function onAnswerChange(e){
+  if(e.target && e.target.type === 'radio'){
+    const block = e.target.closest('.qblock');
+    if(block.classList.contains('locked')) return;
+    answers[block.dataset.id] = parseInt(e.target.value, 10);
+    updateProgress();
+  }
+}
+
+function gradeExam(){
+  let correctCount = 0;
+  const chapterScores = {};
+  chapters.forEach(c => chapterScores[c.id] = {correct:0, total:0});
+
+  document.querySelectorAll('.qblock').forEach(block => {
+    const id = block.dataset.id;
+    const correctIdx = parseInt(block.dataset.correct, 10);
+    const chId = parseInt(block.dataset.ch, 10);
+    const chosen = answers[id];
+    const isRight = chosen === correctIdx;
+
+    chapterScores[chId].total++;
+    if(isRight) { correctCount++; chapterScores[chId].correct++; }
+
+    block.classList.add('graded', 'locked');
+    block.classList.toggle('mark-ok', isRight);
+
+    block.querySelectorAll('.opt').forEach(optEl => {
+      const idx = parseInt(optEl.dataset.idx, 10);
+      optEl.querySelector('input').disabled = true;
+      if(idx === correctIdx) optEl.classList.add('is-correct');
+      if(idx === chosen && chosen !== correctIdx) optEl.classList.add('is-wrong');
+    });
+
+    const markOk = block.querySelector('.mark.ok');
+    const markNo = block.querySelector('.mark.no');
+    if(isRight){ markOk.style.display = 'inline-block'; markNo.style.display = 'none'; }
+    else { markNo.style.display = 'inline-block'; markOk.style.display = 'none'; }
+  });
+
+  const pct = Math.round((correctCount / questions.length) * 100);
+  document.getElementById('stampPct').textContent = pct + '%';
+
+  let title, msg;
+  if(pct >= 90){ title = 'Exam-ready'; msg = 'Strong recall across chapters — do one more pass on anything marked wrong.'; }
+  else if(pct >= 70){ title = 'Solid, needs revision'; msg = 'Good base. Revisit the chapters with the lowest scores below.'; }
+  else { title = 'Back to the guide'; msg = 'Re-read the flagged definitions and lists, then retake the drill.'; }
+  document.getElementById('resultTitle').textContent = title + ' — ' + correctCount + '/' + questions.length;
+  document.getElementById('resultText').textContent = msg;
+
+  const chipRow = document.getElementById('chipRow');
+  chipRow.innerHTML = '';
+  chapters.forEach(c => {
+    const s = chapterScores[c.id];
+    const chip = document.createElement('span');
+    chip.className = 'chip';
+    chip.style.setProperty('--tab', c.color);
+    chip.textContent = c.title.split(' ')[0] + ' ' + s.correct + '/' + s.total;
+    chipRow.appendChild(chip);
+  });
+
+  const result = document.getElementById('result');
+  result.classList.add('show');
+  document.getElementById('gradeBtn').textContent = 'Re-grade';
+  document.getElementById('resetBtn').classList.add('show');
+
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function resetExam(){
+  Object.keys(answers).forEach(k => delete answers[k]);
+  document.querySelectorAll('.qblock').forEach(block => {
+    block.classList.remove('graded','locked','mark-ok');
+    block.querySelectorAll('input').forEach(i => { i.disabled = false; i.checked = false; });
+    block.querySelectorAll('.opt').forEach(o => o.classList.remove('is-correct','is-wrong'));
+  });
+  document.getElementById('result').classList.remove('show');
+  document.getElementById('gradeBtn').textContent = 'Grade my exam';
+  document.getElementById('resetBtn').classList.remove('show');
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+buildTabs();
+buildQuestions();
+document.getElementById('chapters').addEventListener('change', onAnswerChange);
+document.getElementById('gradeBtn').addEventListener('click', gradeExam);
+document.getElementById('resetBtn').addEventListener('click', resetExam);
+</script>
+</body>
+</html>
